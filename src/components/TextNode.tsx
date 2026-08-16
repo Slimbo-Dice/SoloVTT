@@ -24,8 +24,6 @@ export default function TextNode({ label, selected, onSelect, onDragEnd }: Props
       x={label.x}
       y={label.y}
       draggable
-      onMouseDown={handleSelect}
-      onTouchStart={handleSelect}
       onClick={handleSelect}
       onTap={handleSelect}
       onDragEnd={(e) => onDragEnd(label.id, e.target)}

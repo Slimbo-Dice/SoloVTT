@@ -65,8 +65,6 @@ export default function TokenNode({ token, selected, cellSize, onSelect, onDragE
       x={token.x}
       y={token.y}
       draggable
-      onMouseDown={handleSelect}
-      onTouchStart={handleSelect}
       onClick={handleSelect}
       onTap={handleSelect}
       onDragEnd={(e) => onDragEnd(token.id, e.target)}
