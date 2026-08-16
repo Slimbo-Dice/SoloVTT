@@ -55,7 +55,6 @@ function ShapeSize({
 export default function TokenPanel({ onAdd }: { onAdd: () => void }) {
   const tokens = useAppStore((s) => s.tokens);
   const selectedId = useAppStore((s) => s.selectedId);
-  const brush = useAppStore((s) => s.brush);
   const { setBrush, selectToken, updateToken, removeToken, duplicateToken, resnapToken } =
     useAppStore();
   const addImage = useAppStore((s) => s.addImage);
@@ -75,29 +74,15 @@ export default function TokenPanel({ onAdd }: { onAdd: () => void }) {
     'pointer-events-auto w-full max-w-md rounded-2xl bg-slate-800/95 p-3 text-slate-200 shadow-2xl backdrop-blur';
 
   if (!selected) {
+    // Compact add button (not a full tray) — keeps the board clear. New tokens
+    // use the current brush; tap opens the editor to tweak shape/color/size.
     return (
-      <div className={shell} style={{ touchAction: 'pan-y' }}>
-        <div className="mb-2 flex items-center justify-between">
-          <span className="text-xs uppercase tracking-wider text-slate-400">New token</span>
-          <Swatches value={brush.color} onPick={(c) => setBrush({ color: c })} />
-        </div>
-        <div className="flex items-center gap-2">
-          <div className="flex-1">
-            <ShapeSize
-              shape={brush.shape}
-              size={brush.size}
-              onShape={(s) => setBrush({ shape: s })}
-              onSize={(n) => setBrush({ size: n })}
-            />
-          </div>
-          <button
-            onClick={onAdd}
-            className="h-11 shrink-0 rounded-xl bg-sky-600 px-4 text-sm font-semibold text-white active:bg-sky-500"
-          >
-            ＋ Add
-          </button>
-        </div>
-      </div>
+      <button
+        onClick={onAdd}
+        className="pointer-events-auto rounded-full bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg active:bg-sky-500"
+      >
+        ＋ Token
+      </button>
     );
   }
 
@@ -190,14 +175,24 @@ export default function TokenPanel({ onAdd }: { onAdd: () => void }) {
         </div>
       </div>
 
-      <Swatches value={selected.color} onPick={(c) => updateToken(selected.id, { color: c })} />
+      <Swatches
+        value={selected.color}
+        onPick={(c) => {
+          updateToken(selected.id, { color: c });
+          setBrush({ color: c });
+        }}
+      />
       <ShapeSize
         shape={selected.shape}
         size={selected.size}
-        onShape={(s) => updateToken(selected.id, { shape: s })}
+        onShape={(s) => {
+          updateToken(selected.id, { shape: s });
+          setBrush({ shape: s });
+        }}
         onSize={(n) => {
           updateToken(selected.id, { size: n });
           resnapToken(selected.id);
+          setBrush({ size: n });
         }}
       />
 
