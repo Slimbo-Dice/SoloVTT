@@ -24,10 +24,10 @@ export default function TurnPanel() {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col justify-end">
+    <div className="fixed inset-0 z-50 flex flex-col justify-end landscape:flex-row landscape:items-stretch">
       <div className="absolute inset-0 bg-black/50" onClick={() => setOpen(false)} />
       <div
-        className="relative mx-auto flex max-h-[78vh] w-full max-w-md flex-col gap-3 rounded-t-2xl bg-slate-800 p-4 text-slate-200 shadow-2xl"
+        className="relative mx-auto flex max-h-[78vh] w-full max-w-md flex-col gap-3 rounded-t-2xl bg-slate-800 p-4 text-slate-200 shadow-2xl landscape:mx-0 landscape:max-h-none landscape:w-[min(400px,60vw)] landscape:rounded-l-2xl landscape:rounded-tr-none"
         style={{ paddingBottom: 'calc(1rem + env(safe-area-inset-bottom))', touchAction: 'pan-y' }}
       >
         <div className="flex items-center justify-between">
