@@ -725,8 +725,8 @@ export default function Table() {
 
       <GridControls />
 
-      {/* Zoom: compact vertical stack, top-right (clear of the grid panel) */}
-      <div className="pointer-events-auto absolute right-3 top-3 flex w-10 flex-col items-stretch gap-1 overflow-hidden rounded-xl bg-slate-800/85 backdrop-blur">
+      {/* Zoom: compact vertical stack — top-right in portrait, bottom-left in landscape */}
+      <div className="pointer-events-auto absolute right-3 top-3 flex w-10 flex-col items-stretch gap-1 overflow-hidden rounded-xl bg-slate-800/85 backdrop-blur landscape:right-auto landscape:top-auto landscape:bottom-3 landscape:left-3">
         <button
           aria-label="Zoom in"
           onClick={() => zoomButton(1.2)}
@@ -753,7 +753,10 @@ export default function Table() {
         </button>
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center gap-2 p-3">
+      {/* Controls: bottom-center in portrait; a right-docked side column in
+          landscape (keeps the short height clear for the map). Pure CSS via the
+          `landscape:` variant so it flips instantly on rotation. */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center gap-2 p-3 landscape:inset-x-auto landscape:right-0 landscape:top-12 landscape:w-[min(360px,46vw)] landscape:justify-center landscape:p-2">
         {mode === 'move' && <TokenPanel onAdd={addTokenAtCenter} />}
         {mode === 'measure' && <MeasureToolbar />}
         {(mode === 'draw' || mode === 'erase') && <InkToolbar />}

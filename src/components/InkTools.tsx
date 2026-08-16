@@ -31,16 +31,20 @@ const DRAW_TOOLS: { k: DrawTool; glyph: string; label: string }[] = [
   { k: 'rect', glyph: '▭', label: 'rectangle' },
 ];
 
-export function ModeToolbar() {
+export function ModeToolbar({ vertical = false }: { vertical?: boolean }) {
   const mode = useAppStore((s) => s.mode);
   const setMode = useAppStore((s) => s.setMode);
   return (
-    <div className="pointer-events-auto flex gap-1 rounded-xl bg-slate-800/90 p-1 shadow-lg backdrop-blur">
+    <div
+      className={`pointer-events-auto flex gap-1 rounded-xl bg-slate-800/90 p-1 shadow-lg backdrop-blur ${
+        vertical ? 'flex-col' : ''
+      }`}
+    >
       {MODES.map((m) => (
         <button
           key={m.k}
           onClick={() => setMode(m.k)}
-          className={`rounded-lg px-2 py-2.5 text-xs font-medium ${
+          className={`rounded-lg px-2 py-2.5 text-xs font-medium ${vertical ? 'w-full' : ''} ${
             mode === m.k ? 'bg-sky-600 text-white' : 'text-slate-300'
           }`}
         >
