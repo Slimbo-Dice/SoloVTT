@@ -6,7 +6,7 @@ import {
   type InteractionMode,
 } from '../state/store';
 import { cellDistance } from '../lib/grid';
-import Swatches from './Swatches';
+import ColorPicker from './ColorPicker';
 
 const MODES: { k: InteractionMode; label: string }[] = [
   { k: 'move', label: 'Move' },
@@ -99,21 +99,24 @@ export function AreaToolbar() {
   const clearAoes = useAppStore((s) => s.clearAoes);
 
   return (
-    <div className={`${shell} space-y-2`}>
+    <div className={`${shell} space-y-1.5`}>
       <div className="flex items-center justify-between gap-2">
-        <div className="flex gap-1 rounded-lg bg-slate-900/60 p-1">
-          {AOE_KINDS.map((t) => (
-            <button
-              key={t.k}
-              onClick={() => setAoeKind(t.k)}
-              aria-label={t.label}
-              className={`h-8 w-8 rounded-md text-base leading-none ${
-                aoeKind === t.k ? 'bg-sky-600 text-white' : 'text-slate-300'
-              }`}
-            >
-              {t.glyph}
-            </button>
-          ))}
+        <div className="flex items-center gap-2">
+          <div className="flex gap-1 rounded-lg bg-slate-900/60 p-1">
+            {AOE_KINDS.map((t) => (
+              <button
+                key={t.k}
+                onClick={() => setAoeKind(t.k)}
+                aria-label={t.label}
+                className={`h-8 w-8 rounded-md text-base leading-none ${
+                  aoeKind === t.k ? 'bg-sky-600 text-white' : 'text-slate-300'
+                }`}
+              >
+                {t.glyph}
+              </button>
+            ))}
+          </div>
+          <ColorPicker value={aoeColor} onPick={setAoeColor} />
         </div>
         <button
           onClick={clearAoes}
@@ -123,7 +126,6 @@ export function AreaToolbar() {
           Clear{count ? ` (${count})` : ''}
         </button>
       </div>
-      <Swatches value={aoeColor} onPick={setAoeColor} />
       <span className="block text-xs text-slate-400">Drag to place · tap a template to remove.</span>
     </div>
   );
@@ -186,20 +188,22 @@ export function InkToolbar() {
           {fillOn ? 'Filled' : 'Outline'}
         </button>
       </div>
-      <Swatches value={inkColor} onPick={setInkColor} />
-      <div className="flex items-center gap-1.5">
-        {INK_WIDTHS.map((w) => (
-          <button
-            key={w}
-            onClick={() => setInkWidth(w)}
-            className={`flex h-8 w-8 items-center justify-center rounded-md ${
-              inkWidth === w ? 'bg-sky-600' : 'bg-slate-700/70'
-            }`}
-            aria-label={`width ${w}`}
-          >
-            <span className="rounded-full bg-white" style={{ width: w + 2, height: w + 2 }} />
-          </button>
-        ))}
+      <div className="flex items-center gap-3">
+        <ColorPicker value={inkColor} onPick={setInkColor} />
+        <div className="flex items-center gap-1.5">
+          {INK_WIDTHS.map((w) => (
+            <button
+              key={w}
+              onClick={() => setInkWidth(w)}
+              className={`flex h-8 w-8 items-center justify-center rounded-md ${
+                inkWidth === w ? 'bg-sky-600' : 'bg-slate-700/70'
+              }`}
+              aria-label={`width ${w}`}
+            >
+              <span className="rounded-full bg-white" style={{ width: w + 2, height: w + 2 }} />
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   );

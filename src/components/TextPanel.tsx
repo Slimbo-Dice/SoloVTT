@@ -19,8 +19,8 @@ export default function TextPanel() {
 
   if (!selected) {
     return (
-      <div className={shell}>
-        <span className="text-sm text-slate-400">Tap the board to add a label.</span>
+      <div className="pointer-events-auto rounded-full bg-slate-800/90 px-4 py-2 text-xs text-slate-400 shadow-lg">
+        Tap the board to add a label
       </div>
     );
   }
